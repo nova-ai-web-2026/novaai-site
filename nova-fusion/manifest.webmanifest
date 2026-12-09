@@ -1,12 +1,12 @@
 {
-  "name": "NOVA Fusion",
+  "name": "NOVA AI",
   "short_name": "NOVA",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#f7f7f8",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "icon.svg",
