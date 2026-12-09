@@ -1,0 +1,13 @@
+{
+  "name": "nova-fusion-v1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "node --test test/fusion.test.mjs",
+    "benchmark": "node test/benchmark.mjs"
+  }
+}

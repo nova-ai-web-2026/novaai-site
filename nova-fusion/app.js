@@ -1,0 +1,11 @@
+const $=id=>document.getElementById(id);
+let live=false;
+const buttons=[...document.querySelectorAll("[data-mode]")];
+function setMode(m){$("mode").value=m;buttons.forEach(b=>b.classList.toggle("selected",b.dataset.mode===m))}
+buttons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+$("mode").addEventListener("change",()=>setMode($("mode").value));
+async function health(){try{const r=await fetch("/api/fusion");if(!r.ok)throw Error();const h=await r.json();live=h.live===true;$("health").textContent=live?"Live enabled":"Preview · locked";$("run").disabled=!live}catch{$("health").textContent="API unavailable"}}
+function show(r){$("answer").textContent=r.answer||r.error||"No complete answer was returned.";$("trace").replaceChildren();for(const s of r.stages||[]){const el=document.createElement("div");el.className="trace";el.textContent=[s.stage,s.model,s.status,s.ms+" ms",s.usage?.total!=null?s.usage.total+" tokens":""].filter(Boolean).join(" · ");$("trace").append(el)}$("notice").textContent=r.status?("Status: "+r.status+" · "+r.elapsedMs+" ms"):"";}
+$("run").addEventListener("click",async()=>{if(!live)return;const prompt=$("question").value.trim();if(!prompt||!$("access").value){$("notice").textContent="Enter a question and your private access code.";return}$("run").disabled=true;$("notice").textContent="Running independent inference…";$("trace").replaceChildren();$("answer").textContent="";try{const r=await fetch("/api/fusion",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+$("access").value},body:JSON.stringify({prompt,mode:$("mode").value})});show(await r.json())}catch{$("notice").textContent="Network error. No result verified."}finally{$("run").disabled=!live}});
+$("self").addEventListener("click",async()=>{try{const {orchestrate}=await import("./lib/fusion.mjs");const r=await orchestrate("Synthetic test only","max",async x=>({text:"synthetic fixture",model:x.model,finishReason:"stop"}));$("answer").textContent=r.stages.length===4&&r.status==="complete"?"PASS: three mocked candidates and one mocked reviewer. No AI models were called.":"FAIL";$("notice").textContent="Offline orchestration test only; not an intelligence benchmark.";$("trace").replaceChildren()}catch{$("notice").textContent="Self-test unavailable"}});
+health();
