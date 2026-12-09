@@ -1,6 +1,6 @@
 {
   "name": "nova-fusion",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test test/fusion.test.mjs",
-    "benchmark": "node test/benchmark.mjs"
+    "test": "node --test test/fusion.test.mjs test/api.test.mjs",
+    "benchmark": "node test/benchmark.mjs",
+    "preview": "node make-preview.mjs"
   }
 }

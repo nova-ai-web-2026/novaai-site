@@ -22,10 +22,11 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: node --check app.js && node --check api/chat.js && node --check server.mjs
+      - run: npm run preview
       - run: node test/browser-smoke.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: nova-fusion-1.0
+          name: nova-ai-1.1
           path: nova-fusion/
           include-hidden-files: false
           retention-days: 7
