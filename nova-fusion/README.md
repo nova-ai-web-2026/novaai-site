@@ -1,0 +1,4 @@
+# NOVA AI 1.2
+Two distinct engines: real on-device Qwen/SmolLM2 after user-approved weight download, and Fusion cloud (requires a configured server, private credentials, owner login and budget). No claim that small local models outperform GPT-6.2 or GLM-5.4. Local mode selectors control answer length, not cloud thinking. Model quality and device compatibility vary. Use Wi-Fi for first download. Prompts stay in the browser for local inference. No paid API enabled by default.
+
+Run with Node 22: npm test, npm start, open http://localhost:3000. Published GitHub Pages uses the local engine. Do not enter sensitive info. Cloud engine requires NOVA_OWNER_PASSWORD (24+ random chars), NOVA_LIVE_ENABLED and NOVA_GATEWAY_BUDGET_APPROVED after approved spend limits and Vercel credentials. Never commit credentials. No web access or native APK.
